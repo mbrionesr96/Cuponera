@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuponera gamer</title>
-<meta name="claude:search" content="Cuponera de regalo con 24 cupones para sesiones de juego en línea entre dos hermanos. Cada cupón se canja con un botón, queda marcado como usado y avisa por WhatsApp. Diseño de boletos sobre un fondo nevado, con horarios de dos países lado a lado.">
+<meta name="claude:search" content="Cuponera de regalo con 24 cupones para sesiones de juego en línea entre dos hermanos. Cada cupón se canja con un botón, queda marcado como usado y envía un aviso. Diseño de boletos sobre un fondo nevado, con horarios de dos países lado a lado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-vi
   <div class="wrap">
     <p class="kick">Navidad 2026</p>
     <h1 id="titulo">La cuponera gamer</h1>
-    <p class="lead" id="lead">24 cupones para jugar juntos de Chile a Italia. Elige uno, canjéalo y me llega un WhatsApp al tiro. Después acordamos el día y la hora.</p>
+    <p class="lead" id="lead">24 cupones para jugar juntos de Chile a Italia. Elige uno, canjéalo y me llega un aviso al tiro. Después acordamos el día y la hora.</p>
     <div class="clock">
       <div><b id="hCl">--:--</b><span>Chile</span></div>
       <div><b id="hIt">--:--</b><span>Italia</span></div>
@@ -53,7 +53,7 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-vi
   </div>
   <svg class="ridge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 44 L120 18 L210 40 L330 6 L450 38 L560 22 L680 46 L800 10 L930 36 L1040 20 L1200 42 L1200 70Z" fill="var(--bg)"/><path d="M330 6 L360 20 L345 22 L330 14 L312 24 L300 18Z M800 10 L828 24 L812 25 L800 18 L786 27 L772 22Z" fill="#fff" opacity=".9"/></svg>
 </header>
-<div class="demo" id="demo" hidden>Modo demostración: los canjes se guardan solo en este navegador y no se envía ningún WhatsApp.</div>
+<div class="demo" id="demo" hidden>Modo demostración: los canjes se guardan solo en este navegador y no se envía ningún aviso.</div>
 
 <style>
 .rules{padding:26px 0 6px}
@@ -242,14 +242,24 @@ try {
 const clave = store.get('cuponera-clave') || '';
 
 /* ---- datos ---- */
+function falla(code, detalle) { const e = new Error(code); e.detalle = detalle || ''; return e; }
+async function pedir(url, opts) {
+  let r, txt;
+  try { r = await fetch(url, opts); txt = await r.text(); }
+  catch (e) { throw falla('red', String(e.message || e)); }
+  let j;
+  try { j = JSON.parse(txt); }
+  catch (e) { throw falla('nojson', 'HTTP ' + r.status + ': ' + txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160)); }
+  if (!j.ok) throw falla(j.error || 'servidor', j.detalle);
+  return j;
+}
+
 async function cargar() {
   if (DEMO) {
     try { canjes = JSON.parse(store.get('cuponera-demo') || '{}'); } catch(e) { canjes = {}; }
     return;
   }
-  const r = await fetch(CONFIG.URL_SCRIPT + '?action=list&clave=' + encodeURIComponent(clave));
-  const j = await r.json();
-  if (!j.ok) throw new Error(j.error || 'error');
+  const j = await pedir(CONFIG.URL_SCRIPT + '?action=list&clave=' + encodeURIComponent(clave));
   canjes = {};
   for (const c of j.canjes) canjes[c.id] = c;
 }
@@ -264,9 +274,7 @@ async function canjear(c, mensaje, finde) {
     store.set('cuponera-demo', JSON.stringify(canjes));
     return reg;
   }
-  const r = await fetch(CONFIG.URL_SCRIPT, {method:'POST', body: JSON.stringify({action:'canjear', clave, id:c.id, titulo:c.t, plazoH:ph, detalle:`${c.dur} · Plazo: ${pt}`, mensaje})});
-  const j = await r.json();
-  if (!j.ok) throw new Error(j.error || 'error');
+  const j = await pedir(CONFIG.URL_SCRIPT, {method:'POST', body: JSON.stringify({action:'canjear', clave, id:c.id, titulo:c.t, plazoH:ph, detalle:`${c.dur} · Plazo: ${pt}`, mensaje})});
   canjes[c.id] = j.canje;
   return j.canje;
 }
@@ -378,7 +386,14 @@ function cerrar() { if (!ocupado) { $('ov').hidden = true; actual = null; } }
 const ERRORES = {
   clave: 'Este link no tiene la clave correcta. Pídele a tu hermana el link completo.',
   ya_canjeado: 'Este cupón ya estaba canjeado. Recargué la lista.',
-  vencido: 'La cuponera ya venció.'
+  vencido: 'La cuponera ya venció.',
+  red: 'No pude conectarme con el script de Google. Suele pasar cuando la implementación no está en "Cualquier usuario" o la URL no es la que termina en /exec.',
+  nojson: 'El script de Google respondió con una página en vez de la lista de cupones (casi siempre es una pantalla de inicio de sesión o un error del script).',
+  servidor: 'El script de Google tuvo un error.'
+};
+const textoError = (e, base) => {
+  const m = ERRORES[e.message] || base;
+  return e.detalle ? `${m} Detalle técnico: ${e.detalle}` : m;
 };
 
 async function confirmar() {
@@ -394,7 +409,7 @@ async function confirmar() {
       ? `<div class="dl">Tenemos hasta<b>${esc(fFull(new Date(reg.vence), TZ_CL))} en Chile</b>${esc(fFull(new Date(reg.vence), TZ_IT))} en Italia</div>`
       : `<div class="dl"><b>Se usa durante la sesión</b></div>`;
     $('mOk').innerHTML = `<span class="tag">${esc(c.t)}</span><h2>¡Cupón canjeado!</h2>
-      <p>${DEMO ? 'En modo demostración no se envía el WhatsApp.' : `${esc(CONFIG.DE[0].toUpperCase() + CONFIG.DE.slice(1))} ya recibió el aviso por WhatsApp.`} Ahora acuerden el día y la hora.</p>
+      <p>${DEMO ? 'En modo demostración no se envía el aviso.' : `${esc(CONFIG.DE[0].toUpperCase() + CONFIG.DE.slice(1))} ya recibió el aviso.`} Ahora acuerden el día y la hora.</p>
       ${venceTxt}
       <div class="acts"><button class="btn" type="button" id="mFin">Listo</button></div>`;
     $('mForm').hidden = true;
@@ -404,7 +419,7 @@ async function confirmar() {
     $('mFin').focus();
   } catch (e) {
     ocupado = false;
-    $('mErr').textContent = ERRORES[e.message] || 'No pude conectarme. Revisa tu internet e inténtalo de nuevo.';
+    $('mErr').textContent = textoError(e, 'No pude conectarme. Revisa tu internet e inténtalo de nuevo.');
     $('mErr').hidden = false;
     $('mSi').disabled = false;
     $('mSi').textContent = 'Canjear cupón';
@@ -431,7 +446,7 @@ reloj();
 setInterval(reloj, 30000);
 cargar().then(dibujar).catch(e => {
   dibujar();
-  const msg = ERRORES[e.message] || 'No pude cargar los cupones canjeados. Recarga la página en un rato.';
+  const msg = textoError(e, 'No pude cargar los cupones canjeados. Recarga la página en un rato.');
   $('grupos').insertAdjacentHTML('afterbegin', `<p class="err" style="padding-top:20px">${esc(msg)}</p>`);
 });
 }
