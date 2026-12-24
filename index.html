@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuponera gamer</title>
+<meta name="claude:search" content="Cuponera de regalo con 24 cupones para sesiones de juego en línea entre dos hermanos. Cada cupón se canja con un botón, queda marcado como usado y avisa por WhatsApp. Diseño de boletos sobre un fondo nevado, con horarios de dos países lado a lado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef4f8,#0c1720);--card:light-dark(#ffffff,#132431);--ink:light-dark(#0f2233,#e6eef4);--soft:light-dark(#4d6476,#9db3c3);--line:light-dark(#d3e0e9,#25394a);--ice:light-dark(#1d4e6e,#16405c);--red:light-dark(#cf3a2c,#ff6b5a);--portal:light-dark(#d9711b,#ff9a45);--lol:light-dark(#a8801a,#e2b84a);--free:light-dark(#2f7d6b,#5cc4aa);--wild:light-dark(#6a4fb3,#a990ff);--wwh:light-dark(#1f7fae,#5cc0ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch","Nunito Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--wwh);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ice);color:#fff;position:relative;overflow:hidden;padding:34px 0 0}
+.hero::before{content:"";position:absolute;inset:-200px 0 0;background-image:radial-gradient(2px 2px at 20px 30px,#fff9,transparent),radial-gradient(3px 3px at 90px 120px,#fff8,transparent),radial-gradient(2px 2px at 160px 60px,#fffa,transparent),radial-gradient(3px 3px at 230px 170px,#fff7,transparent),radial-gradient(2px 2px at 300px 90px,#fff9,transparent);background-size:320px 200px;animation:snow 14s linear infinite;pointer-events:none}
+@keyframes snow{to{transform:translateY(200px)}}
+.hero .wrap{position:relative}
+.kick{font-weight:800;color:#bfe3f7;margin:0 0 8px}
+.hero h1{font-size:clamp(34px,7vw,52px)}
+.hero p.lead{max-width:62ch;margin:12px 0 0;color:#dcecf6;font-size:17px}
+.clock{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.clock div{background:#0006;border-radius:12px;padding:10px 14px}
+.clock b{display:block;font:700 26px/1.1 "Chakra Petch",sans-serif}
+.clock span{font-size:13px;color:#cfe5f2}
+.count{background:var(--red)!important}
+.ridge{display:block;width:100%;height:70px;margin-top:26px}
+.demo{background:#fff3cd;color:#5c4400;padding:10px 18px;font-size:14px;text-align:center}
+.demo[hidden]{display:none}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <p class="kick">Navidad 2026</p>
+    <h1 id="titulo">La cuponera gamer</h1>
+    <p class="lead" id="lead">24 cupones para jugar juntos de Chile a Italia. Elige uno, canjéalo y me llega un WhatsApp al tiro. Después acordamos el día y la hora.</p>
+    <div class="clock">
+      <div><b id="hCl">--:--</b><span>Chile</span></div>
+      <div><b id="hIt">--:--</b><span>Italia</span></div>
+      <div><b id="hDif">-</b><span>de diferencia</span></div>
+      <div class="count"><b id="quedan">24</b><span>cupones disponibles</span></div>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L0 44 L120 18 L210 40 L330 6 L450 38 L560 22 L680 46 L800 10 L930 36 L1040 20 L1200 42 L1200 70Z" fill="var(--bg)"/><path d="M330 6 L360 20 L345 22 L330 14 L312 24 L300 18Z M800 10 L828 24 L812 25 L800 18 L786 27 L772 22Z" fill="#fff" opacity=".9"/></svg>
+</header>
+<div class="demo" id="demo" hidden>Modo demostración: los canjes se guardan solo en este navegador y no se envía ningún WhatsApp.</div>
+
+<style>
+.rules{padding:26px 0 6px}
+.rules h2{font-size:22px;margin-bottom:10px}
+.rules ol{margin:0;padding-left:22px;display:grid;gap:6px;max-width:75ch}
+.rules li::marker{font-weight:800;color:var(--red)}
+</style>
+<section class="rules wrap">
+  <h2>Reglas de la cuponera</h2>
+  <ol>
+    <li>El plazo de cada cupón corre desde que lo canjeas. El día y la hora exactos los acordamos entre los dos después del canje, siempre dentro de ese plazo.</li>
+    <li>Si la sesión se cae por culpa mía, el cupón no se gasta.</li>
+    <li>Los cupones valen hasta el 31 de diciembre de 2027.</li>
+  </ol>
+</section>
+
+<style>
+.grp{padding:28px 0 4px}
+.grp-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.grp-h h2{font-size:clamp(24px,4vw,32px);color:var(--c)}
+.grp-h p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.tk{--c:var(--wwh);background:var(--card);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 6px 18px #0f22330f;border-top:6px solid var(--c);position:relative}
+.tk-main{padding:16px 18px 14px;flex:1}
+.tag{font-size:13px;font-weight:800;color:var(--c)}
+.tk h3{font-size:22px;margin:4px 0 8px}
+.tk p{margin:0 0 10px}
+.meta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.meta li{background:var(--bg);border-radius:8px;padding:3px 9px;font-size:14px;color:var(--soft)}
+.meta b{color:var(--ink)}
+.chica{margin-top:10px;font-size:14px}
+.chica summary{cursor:pointer;font-weight:800;color:var(--c);min-height:32px;display:flex;align-items:center}
+.chica p{margin:4px 0 0;color:var(--soft);font-style:italic}
+.stub{border-top:2px dashed var(--line);padding:12px 18px 16px;position:relative;display:flex;align-items:center;gap:12px;min-height:72px}
+.stub::before,.stub::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.stub::before{left:-11px}.stub::after{right:-11px}
+.btn{background:var(--c);color:#fff;border:0;border-radius:12px;padding:0 18px;min-height:46px;font-weight:800;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stamp{font:700 18px "Chakra Petch",sans-serif;color:var(--red);border:3px solid var(--red);border-radius:8px;padding:2px 10px;transform:rotate(-6deg);flex:none}
+.used .tk-main{opacity:.55}
+.when{font-size:14px;color:var(--soft);line-height:1.35}
+.g-portal{--c:var(--portal)}.g-lol{--c:var(--lol)}.g-acordar{--c:var(--free)}.g-comodin{--c:var(--wild)}.g-wwh{--c:var(--wwh)}
+</style>
+
+<style>
+.stack{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0}
+.stack .big{padding:20px 22px}
+.stack .big h3{font-size:clamp(26px,4vw,34px)}
+.num{font:700 clamp(56px,10vw,84px)/1 "Chakra Petch",sans-serif;color:var(--c)}
+.pips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.pips i{width:30px;height:20px;border-radius:5px;background:var(--c)}
+.pips i.off{background:transparent;border:2px dashed var(--line)}
+.side{border-left:2px dashed var(--line);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.side h4{margin:0;font-size:15px}
+.side ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:var(--soft)}
+@media(max-width:700px){.stack{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:2px dashed var(--line)}}
+</style>
+<main id="grupos" class="wrap" aria-live="polite"><p style="padding:30px 0;color:var(--soft)">Cargando cupones…</p></main>
+
+<style>
+.hist{padding:36px 0 50px}
+.hist h2{font-size:28px;margin-bottom:6px}
+.hist>p{color:var(--soft);margin:0 0 14px}
+.hist ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hist li{background:var(--card);border-radius:12px;padding:12px 16px;border-left:5px solid var(--c);display:grid;gap:2px}
+.hist li b{font-size:16px}
+.hist li span{font-size:14px;color:var(--soft)}
+footer{background:var(--ice);color:#dcecf6;text-align:center;padding:26px 18px;font-weight:600}
+</style>
+<section class="hist wrap">
+  <h2>Historial de canjes</h2>
+  <p id="histRes">Todavía no hay cupones canjeados.</p>
+  <ul id="histList"></ul>
+</section>
+<footer id="firma">Con cariño, tu hermana</footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#06111acc;display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:9}
+.ov[hidden]{display:none}
+.modal{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:22px;border-top:8px solid var(--c)}
+@media(min-width:640px){.ov{align-items:center}}
+.modal h2{font-size:28px;margin:4px 0 10px}
+.modal label{display:block;font-weight:800;margin:14px 0 6px}
+.modal textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:84px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:12px;min-height:44px}
+.chk input{width:22px;height:22px}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:0 18px;min-height:46px;font-weight:800}
+.err{color:var(--red);font-weight:700;margin:10px 0 0}
+.ok{font-size:17px}
+.ok .dl{background:var(--bg);border-radius:12px;padding:12px 14px;margin:12px 0}
+.ok .dl b{display:block;font:700 20px "Chakra Petch",sans-serif}
+</style>
+<div class="ov" id="ov" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+    <div id="mForm">
+      <span class="tag" id="mTag"></span>
+      <h2 id="mT"></h2>
+      <p id="mD" style="margin:0 0 10px"></p>
+      <ul class="meta" id="mMeta"></ul>
+      <p class="note" id="mChica" hidden></p>
+      <label class="chk" id="mFindeBox" hidden><input type="checkbox" id="mFinde"> Es para un fin de semana (plazo de 5 días)</label>
+      <label for="mMsg">¿Quieres decirme algo? (opcional)</label>
+      <textarea id="mMsg" maxlength="300" placeholder="Ej: ¿el sábado después de almuerzo?"></textarea>
+      <p class="note">Después del canje acordamos juntos el día y la hora, dentro del plazo.</p>
+      <p class="err" id="mErr" hidden></p>
+      <div class="acts">
+        <button class="ghost" id="mNo" type="button">Cancelar</button>
+        <button class="btn" id="mSi" type="button">Canjear cupón</button>
+      </div>
+    </div>
+    <div id="mOk" class="ok" hidden></div>
+  </div>
+</div>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>
+{
+/* ============ CONFIGURACIÓN: edita solo esto ============ */
+const CONFIG = {
+  URL_SCRIPT: '',          // pega aquí la URL de tu Apps Script (termina en /exec). Vacío = modo demostración
+  NOMBRE: 'Pepe',          // nombre de tu hermano
+  DE: 'tu hermana'         // firma
+};
+/* ======================================================= */
+
+const VENCE = new Date('2028-01-01T03:00:00Z'); // 31-12-2027 a medianoche, hora de Chile
+const TZ_CL = 'America/Santiago', TZ_IT = 'Europe/Rome';
+
+const GRUPOS = [
+  {k:'wwh', t:'We Were Here', s:'Tu regalo de Navidad: 8 expediciones para recorrer la saga juntos.'},
+  {k:'portal', t:'Portal 2', s:'Ciencia cooperativa en Aperture.'},
+  {k:'lol', t:'League of Legends', s:'Una visita a la Grieta del Invocador.'},
+  {k:'acordar', t:'Juego a acordar', s:'Tú propones, yo me sumo.'},
+  {k:'comodin', t:'Comodines', s:'Sirven para cualquier juego.'}
+];
+
+const C = [
+  {id:'p1', g:'portal', t:'Laboratorio Aperture', d:'1 hora de Portal 2 cooperativo.', dur:'1 h', ph:48, pt:'48 h'},
+  {id:'p2', g:'portal', t:'Maratón de Aperture', d:'3 horas seguidas de Portal 2, en fin de semana.', dur:'3 h', ph:120, pt:'5 días'},
+  {id:'p3', g:'portal', t:'Mapas de la comunidad', d:'1,5 horas jugando mapas cooperativos del Workshop que elijas tú.', dur:'1,5 h', ph:48, pt:'48 h'},
+  {id:'l1', g:'lol', t:'Dúo en la Grieta', d:'Una partida de League of Legends juntos, en dúo.', dur:'1 partida', ph:48, pt:'48 h',
+    chica:'Si me tratas mal por manca, la cuponera se nerfea: la sesión puede quedar inválida y el cupón se da por usado.'},
+  {id:'a1', g:'acordar', t:'Tú eliges el juego', d:'1 hora de cualquier multijugador que tengamos los dos.', dur:'1 h', ph:48, pt:'48 h'},
+  {id:'a2', g:'acordar', t:'El día de Pepe', d:'Eliges un juego cooperativo de hasta 20 € y yo te lo regalo en Steam.', dur:'Juego de regalo', ph:168, pt:'1 semana',
+    chica:'Si lo canjeas entre 15 días antes y 15 días después de tu cumpleaños, cuenta como tu regalo de cumpleaños.'},
+  {id:'a3', g:'acordar', t:'Revancha', d:'1 hora de un juego competitivo. El que pierde elige el próximo juego.', dur:'1 h', ph:48, pt:'48 h'},
+  {id:'a4', g:'acordar', t:'Noche retro', d:'1 hora de un clásico de cuando éramos chicos.', dur:'1 h', ph:48, pt:'48 h'},
+  {id:'c1', g:'comodin', t:'Sábado gamer', d:'3 horas de lo que quieras, en fin de semana.', dur:'3 h', ph:120, pt:'5 días'},
+  {id:'c2', g:'comodin', t:'Sesión exprés', d:'30 minutos rápidos, con poco aviso.', dur:'30 min', ph:24, pt:'24 h'},
+  {id:'c3', g:'comodin', t:'Prioridad absoluta', d:'1 hora, y muevo mis planes para hacerla.', dur:'1 h', ph:24, pt:'24 h', chica:'No aplica si choca con el trabajo.'},
+  {id:'c4', g:'comodin', t:'Tu horario manda', d:'1 hora a la hora que mejor te acomode, aunque sea de madrugada en Italia.', dur:'1 h', ph:72, pt:'72 h'},
+  {id:'c5', g:'comodin', t:'Una más y nos vamos', d:'Se canjea en plena sesión y la alarga 1 hora.', dur:'+1 h', ph:0, pt:'Durante una sesión'},
+  {id:'c6', g:'comodin', t:'Elige tu rol', d:'En We Were Here decides tú quién explora y quién guía durante toda la partida.', dur:'1 partida', ph:0, pt:'Al empezar la sesión'},
+  {id:'c7', g:'comodin', t:'Contrarreloj', d:'Volvemos a un nivel o puzzle que ya pasamos e intentamos batir nuestro tiempo.', dur:'1 h', ph:48, pt:'48 h'},
+  {id:'c8', g:'comodin', t:'Doble o nada', d:'Dos sesiones de 1 hora en la misma semana.', dur:'2 × 1 h', ph:168, pt:'7 días'}
+];
+for (let i = 1; i <= 8; i++) C.push({id:'w'+i, g:'wwh', t:'Expedición We Were Here', d:'1,5 horas de la saga, walkie-talkie en mano.', dur:'1,5 h', ph:48, pt:'48 h', finde:true});
+const POR_ID = Object.fromEntries(C.map(c => [c.id, c]));
+const DEMO = !CONFIG.URL_SCRIPT;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fmt = (d, tz, opts) => new Intl.DateTimeFormat('es-CL', Object.assign({timeZone:tz}, opts)).format(d);
+const fFull = (d, tz) => fmt(d, tz, {weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hour12:false});
+const fHora = (d, tz) => fmt(d, tz, {hour:'2-digit', minute:'2-digit', hour12:false});
+const ambas = d => `${fFull(d, TZ_CL)} en Chile · ${fFull(d, TZ_IT)} en Italia`;
+
+let canjes = {};      // id -> {id, titulo, fecha, vence, mensaje}
+let actual = null;    // cupón abierto en el modal
+let ocupado = false;
+
+/* ---- clave del link (opcional) ---- */
+const mem = {};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return mem[k] ?? null; } },
+  set(k,v){ try { localStorage.setItem(k, v); } catch(e){ mem[k] = v; } }
+};
+try {
+  const q = new URLSearchParams(location.search).get('clave');
+  if (q) store.set('cuponera-clave', q);
+} catch(e) {}
+const clave = store.get('cuponera-clave') || '';
+
+/* ---- datos ---- */
+async function cargar() {
+  if (DEMO) {
+    try { canjes = JSON.parse(store.get('cuponera-demo') || '{}'); } catch(e) { canjes = {}; }
+    return;
+  }
+  const r = await fetch(CONFIG.URL_SCRIPT + '?action=list&clave=' + encodeURIComponent(clave));
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'error');
+  canjes = {};
+  for (const c of j.canjes) canjes[c.id] = c;
+}
+
+async function canjear(c, mensaje, finde) {
+  const ph = (c.finde && finde) ? 120 : c.ph;
+  const pt = (c.finde && finde) ? '5 días (fin de semana)' : c.pt;
+  if (DEMO) {
+    const ahora = new Date();
+    const reg = {id:c.id, titulo:c.t, fecha:ahora.toISOString(), vence: ph ? new Date(ahora.getTime() + ph*3600e3).toISOString() : null, mensaje};
+    canjes[c.id] = reg;
+    store.set('cuponera-demo', JSON.stringify(canjes));
+    return reg;
+  }
+  const r = await fetch(CONFIG.URL_SCRIPT, {method:'POST', body: JSON.stringify({action:'canjear', clave, id:c.id, titulo:c.t, plazoH:ph, detalle:`${c.dur} · Plazo: ${pt}`, mensaje})});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'error');
+  canjes[c.id] = j.canje;
+  return j.canje;
+}
+
+/* ---- dibujo ---- */
+const vencido = () => new Date() > VENCE;
+const meta = c => `<li>Duración <b>${esc(c.dur)}</b></li><li>Plazo <b>${esc(c.pt)}</b></li>`;
+
+function ticket(c) {
+  const u = canjes[c.id];
+  const stub = u
+    ? `<span class="stamp">Canjeado</span><span class="when">${esc(fFull(new Date(u.fecha), TZ_CL))} (Chile)</span>`
+    : `<button class="btn" data-id="${c.id}" ${vencido() ? 'disabled' : ''}>Canjear</button>`;
+  return `<article class="tk g-${c.g}${u ? ' used' : ''}">
+    <div class="tk-main">
+      <span class="tag">${esc(GRUPOS.find(g => g.k === c.g).t)}</span>
+      <h3>${esc(c.t)}</h3>
+      <p>${esc(c.d)}</p>
+      <ul class="meta">${meta(c)}</ul>
+      ${c.chica ? `<details class="chica"><summary>Letra chica</summary><p>${esc(c.chica)}</p></details>` : ''}
+    </div>
+    <div class="stub">${stub}</div>
+  </article>`;
+}
+
+function pilaWWH() {
+  const ws = C.filter(c => c.g === 'wwh');
+  const usados = ws.filter(c => canjes[c.id]);
+  const libre = ws.find(c => !canjes[c.id]);
+  const lista = usados.map(c => `<li>${esc(fFull(new Date(canjes[c.id].fecha), TZ_CL))} (Chile)</li>`).join('');
+  return `<article class="tk g-wwh">
+    <div class="stack">
+      <div class="big">
+        <span class="tag">We Were Here · 8 cupones iguales</span>
+        <h3>Expedición We Were Here</h3>
+        <p style="margin:8px 0 6px">1,5 horas de la saga, walkie-talkie en mano. Uno explora, el otro guía, y nadie ve lo que ve el otro.</p>
+        <ul class="meta"><li>Duración <b>1,5 h</b></li><li>Plazo <b>48 h</b>, o <b>5 días</b> si es para un fin de semana</li></ul>
+      </div>
+      <div class="side">
+        <div><span class="num">${ws.length - usados.length}</span> <b>de 8 disponibles</b></div>
+        <div class="pips" aria-hidden="true">${ws.map(c => `<i class="${canjes[c.id] ? 'off' : ''}"></i>`).join('')}</div>
+        ${libre ? `<button class="btn" data-id="${libre.id}" ${vencido() ? 'disabled' : ''}>Canjear una expedición</button>` : '<span class="stamp">Todas canjeadas</span>'}
+        ${usados.length ? `<h4>Ya canjeadas</h4><ul>${lista}</ul>` : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+function dibujar() {
+  $('grupos').innerHTML = GRUPOS.map(g => {
+    const body = g.k === 'wwh' ? pilaWWH() : `<div class="grid">${C.filter(c => c.g === g.k).map(ticket).join('')}</div>`;
+    return `<section class="grp g-${g.k}"><div class="grp-h"><h2>${esc(g.t)}</h2><p>${esc(g.s)}</p></div>${body}</section>`;
+  }).join('');
+
+  const usados = Object.values(canjes).sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+  $('quedan').textContent = C.length - usados.length;
+  $('histRes').textContent = usados.length
+    ? `Llevas ${usados.length} de ${C.length} cupones canjeados.`
+    : (vencido() ? 'La cuponera venció sin canjes.' : 'Todavía no hay cupones canjeados.');
+  $('histList').innerHTML = usados.map(u => {
+    const c = POR_ID[u.id];
+    return `<li class="g-${c ? c.g : 'wwh'}" style="--c:var(--${c ? ({portal:'portal',lol:'lol',acordar:'free',comodin:'wild',wwh:'wwh'})[c.g] : 'wwh'})">
+      <b>${esc(u.titulo)}</b>
+      <span>Canjeado el ${esc(ambas(new Date(u.fecha)))}</span>
+      ${u.vence ? `<span>Plazo hasta el ${esc(fFull(new Date(u.vence), TZ_CL))} en Chile</span>` : ''}
+      ${u.mensaje ? `<span>“${esc(u.mensaje)}”</span>` : ''}
+    </li>`;
+  }).join('');
+}
+
+/* ---- reloj ---- */
+function offset(tz, d) {
+  const p = new Date(d.toLocaleString('en-US', {timeZone: tz}));
+  const u = new Date(d.toLocaleString('en-US', {timeZone: 'UTC'}));
+  return (p - u) / 36e5;
+}
+function reloj() {
+  const d = new Date();
+  $('hCl').textContent = fHora(d, TZ_CL);
+  $('hIt').textContent = fHora(d, TZ_IT);
+  $('hDif').textContent = Math.round(offset(TZ_IT, d) - offset(TZ_CL, d)) + ' h';
+}
+
+/* ---- modal ---- */
+function abrir(id) {
+  const c = POR_ID[id];
+  if (!c || canjes[id]) return;
+  actual = c;
+  $('modal').className = 'modal g-' + c.g;
+  $('mTag').textContent = GRUPOS.find(g => g.k === c.g).t;
+  $('mT').textContent = c.t;
+  $('mD').textContent = c.d;
+  $('mMeta').innerHTML = meta(c);
+  $('mChica').hidden = !c.chica;
+  $('mChica').textContent = c.chica ? 'Letra chica: ' + c.chica : '';
+  $('mFindeBox').hidden = !c.finde;
+  $('mFinde').checked = false;
+  $('mMsg').value = '';
+  $('mErr').hidden = true;
+  $('mForm').hidden = false;
+  $('mOk').hidden = true;
+  $('mSi').disabled = false;
+  $('mSi').textContent = 'Canjear cupón';
+  $('ov').hidden = false;
+  $('mSi').focus();
+}
+function cerrar() { if (!ocupado) { $('ov').hidden = true; actual = null; } }
+
+const ERRORES = {
+  clave: 'Este link no tiene la clave correcta. Pídele a tu hermana el link completo.',
+  ya_canjeado: 'Este cupón ya estaba canjeado. Recargué la lista.',
+  vencido: 'La cuponera ya venció.'
+};
+
+async function confirmar() {
+  if (!actual || ocupado) return;
+  ocupado = true;
+  $('mSi').disabled = true;
+  $('mSi').textContent = 'Canjeando…';
+  $('mErr').hidden = true;
+  const c = actual;
+  try {
+    const reg = await canjear(c, $('mMsg').value.trim(), $('mFinde').checked);
+    const venceTxt = reg.vence
+      ? `<div class="dl">Tenemos hasta<b>${esc(fFull(new Date(reg.vence), TZ_CL))} en Chile</b>${esc(fFull(new Date(reg.vence), TZ_IT))} en Italia</div>`
+      : `<div class="dl"><b>Se usa durante la sesión</b></div>`;
+    $('mOk').innerHTML = `<span class="tag">${esc(c.t)}</span><h2>¡Cupón canjeado!</h2>
+      <p>${DEMO ? 'En modo demostración no se envía el WhatsApp.' : `${esc(CONFIG.DE[0].toUpperCase() + CONFIG.DE.slice(1))} ya recibió el aviso por WhatsApp.`} Ahora acuerden el día y la hora.</p>
+      ${venceTxt}
+      <div class="acts"><button class="btn" type="button" id="mFin">Listo</button></div>`;
+    $('mForm').hidden = true;
+    $('mOk').hidden = false;
+    ocupado = false;
+    dibujar();
+    $('mFin').focus();
+  } catch (e) {
+    ocupado = false;
+    $('mErr').textContent = ERRORES[e.message] || 'No pude conectarme. Revisa tu internet e inténtalo de nuevo.';
+    $('mErr').hidden = false;
+    $('mSi').disabled = false;
+    $('mSi').textContent = 'Canjear cupón';
+    if (e.message === 'ya_canjeado') { try { await cargar(); dibujar(); } catch(_) {} }
+  }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (b) abrir(b.dataset.id);
+  if (e.target.id === 'mFin') cerrar();
+});
+$('mNo').addEventListener('click', cerrar);
+$('mSi').addEventListener('click', confirmar);
+$('ov').addEventListener('click', e => { if (e.target.id === 'ov') cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ov').hidden) cerrar(); });
+
+/* ---- inicio ---- */
+$('titulo').textContent = `La cuponera gamer de ${CONFIG.NOMBRE}`;
+$('firma').textContent = `Con cariño, ${CONFIG.DE}`;
+$('demo').hidden = !DEMO;
+C.find(c => c.id === 'a2').t = `El día de ${CONFIG.NOMBRE}`;
+reloj();
+setInterval(reloj, 30000);
+cargar().then(dibujar).catch(e => {
+  dibujar();
+  const msg = ERRORES[e.message] || 'No pude cargar los cupones canjeados. Recarga la página en un rato.';
+  $('grupos').insertAdjacentHTML('afterbegin', `<p class="err" style="padding-top:20px">${esc(msg)}</p>`);
+});
+}
+</script>
+</body>
+</html>
